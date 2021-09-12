@@ -1,7 +1,7 @@
 <div class="content-page">
     <div class="content">
-            <h1 id="get-started">Account Activate</h1>
-            <h3>REQUIRED PRIVILEGE - NONE</h3>
+            <h1 id="get-started">Activate</h1>
+            REQUIRED PRIVILEGE - NONE
             <p>
                 Uses <a href="request_activation_token.html">activation_token</a> to activate the associated account.
             </p>
