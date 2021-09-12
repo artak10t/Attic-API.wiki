@@ -1,7 +1,7 @@
 <div class="content-page">
     <div class="content">
             <h1 id="get-started">Change Email</h1>
-            <h3>REQUIRED PRIVILEGE - NONE/MODERATOR/ADMIN</h3>
+            <h2>REQUIRED PRIVILEGE - NONE/MODERATOR/ADMIN</h3>
             <h2>Request</h2>
             <p>
                 <code class="higlighted">Only 'POST' method is accepted</code>
