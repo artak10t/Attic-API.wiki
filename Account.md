@@ -405,3 +405,124 @@
   "data": {}
 }
 </pre>
+
+<div class="content-page">
+    <div class="content">
+            <h1 id="get-started">Delete</h1>
+            REQUIRED PRIVILEGE - USER/ADMIN
+            <p>
+                Sets account to delete after some time, delete can be canceled by <a href="delete_cancel.html">delete_cancel</a>.
+                Time when account will be deleted is defined in the node properties. If also account_id has been passed as a parameter,
+                account under that id will be deleted immediately.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>session_id</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td></td>
+                    <td>Session id</td>
+                </tr>
+                <tr>
+                    <td>account_id</td>
+                    <td>No</td>
+                    <td>No Default</td>
+                    <td>int</td>
+                    <td>ADMIN</td>
+                    <td>CANNOT BE CANCELED. Immediately deletes foreign account</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "session_id": "942A5659AD83851E54BC8D818764BE9D126F25E510EC9C233AE57F25D757BBD4"
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>-1</td>
+                    <td>E_NOT_LOGGED_IN</td>
+                    <td></td>
+                    <td>Invalid session</td>
+                </tr>
+                <tr>
+                    <td>-3</td>
+                    <td>E_UNAUTHORIZED</td>
+                    <td></td>
+                    <td>Account is not an admin</td>
+                </tr>
+                <tr>
+                    <td>-4</td>
+                    <td>E_DISABLED</td>
+                    <td></td>
+                    <td>Account is disabled</td>
+                </tr>
+                <tr>
+                    <td>-5</td>
+                    <td>E_NOT_ACTIVATED</td>
+                    <td></td>
+                    <td>Account is not activated</td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {}
+}
+</pre>
