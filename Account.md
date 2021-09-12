@@ -7,7 +7,7 @@
                 <code class="higlighted">Only 'POST' method is accepted</code>
             </p>
             <br>
-            <h4>TAKES</h4>
+            TAKES
             <table>
                 <thead>
                 <tr>
@@ -54,7 +54,7 @@
                 </tr>
                 </tbody>
             </table>
-        <h4>EXAMPLE</h4>
+        EXAMPLE
 
 <pre>
 {
@@ -145,7 +145,7 @@
                 </tr>
                 </tbody>
             </table>
-        <h4>EXAMPLE</h4>
+        EXAMPLE
 
 <pre>
 {
