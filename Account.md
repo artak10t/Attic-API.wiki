@@ -1,5 +1,98 @@
 <div class="content-page">
     <div class="content">
+            <h1 id="get-started">Account Activate</h1>
+            <h3>REQUIRED PRIVILEGE - NONE</h3>
+            <p>
+                Uses <a href="request_activation_token.html">activation_token</a> to activate the associated account.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>token</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td></td>
+                    <td>Activation token</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "token": "942A5659AD83851E54BC8D818764BE9D126F25E510EC9C233AE57F25D757BBD4"
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>-9</td>
+                    <td>E_INVALID_TOKEN</td>
+                    <td></td>
+                    <td>Invalid token</td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {}
+}
+</pre>
+
+<div class="content-page">
+    <div class="content">
             <h1 id="get-started">Change Email</h1>
             REQUIRED PRIVILEGE - NONE/MODERATOR/ADMIN
             Request
@@ -154,3 +247,4 @@
   "data": {}
 }
 </pre>
+
