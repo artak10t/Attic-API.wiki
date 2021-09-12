@@ -1,16 +1,6 @@
 <!DOCTYPE html>
 <html class="no-js" lang="en">
 
-<head>
-    <meta charset="utf-8">
-    <title>API - Documentation</title>
-    <meta name="author" content="Attic">
-    <link rel="stylesheet" href="../css/style.css" media="all">
-    <script>
-        hljs.initHighlightingOnLoad();
-    </script>
-</head>
-
 <div class="content-page">
     <div class="content">
             <h1 id="get-started">Account Activate</h1>
