@@ -1313,7 +1313,7 @@
 
 <div class="content-page">
     <div class="content">
-            <h1 id="get-started">Request Email Change Token</h1>
+            <h1 id="get-started">Request Password Change Token</h1>
             REQUIRED PRIVILEGE - USER
             <p>
                 Sends password change token to <a href="change_password.html">change_password.</a>
@@ -1413,6 +1413,655 @@
                     <td>E_MAIL_FAILED</td>
                     <td></td>
                     <td>Mail sending failed</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {}
+}
+</pre>
+
+<div class="content-page">
+    <div class="content">
+            <h1 id="get-started">Session End (Logout)</h1>
+            REQUIRED PRIVILEGE - USER
+            <p>
+                Ends session.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>session_id</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td></td>
+                    <td>Session id</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "session_id": "942A5659AD83851E54BC8D818764BE9D126F25E510EC9C233AE57F25D757BBD4"
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {}
+}
+</pre>
+
+<div class="content-page">
+    <div class="content">
+            <h1 id="get-started">Session Start (Login)</h1>
+            REQUIRED PRIVILEGE - NONE
+            <p>
+                Starts new session for the account and returns session_id.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>email</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td>Size 320, has to have '.' and '@' symbols</td>
+                    <td>Account email, will be used for login</td>
+                </tr>
+                <tr>
+                    <td>password</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td>No space, size 6-32 char, has to have at least one number and capital letter</td>
+                    <td>Account password</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "email": "guy@attic.com",
+  "password": "CoolGuy99"
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td>session_id</td>
+                    <td>Session token</td>
+                </tr>
+                <tr>
+                    <td>-2</td>
+                    <td>E_INVALID_CREDENTIALS</td>
+                    <td></td>
+                    <td>Invalid credentials</td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                <tr>
+                    <td>-52</td>
+                    <td>E_FIELD_INVALID</td>
+                    <td></td>
+                    <td>One of the fiels is not valid</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+    "session_id": "942A5659AD83851E54BC8D818764BE9D126F25E510EC9C233AE57F25D757BBD4"
+  }
+}
+</pre>
+
+<div class="content-page">
+    <div class="content">
+            <h1 id="get-started">Session Update</h1>
+            REQUIRED PRIVILEGE - USER
+            <p>
+                Update session time and keep it alive.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>session_id</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td></td>
+                    <td>Session id</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "session_id": "942A5659AD83851E54BC8D818764BE9D126F25E510EC9C233AE57F25D757BBD4"
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {}
+}
+</pre>
+
+<div class="content-page">
+    <div class="content">
+            <h1 id="get-started">Set</h1>
+            REQUIRED PRIVILEGE - USER/MODERATOR/ADMIN
+            <p>
+                Set account settings.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>session_id</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td></td>
+                    <td>Session id</td>
+                </tr>
+                <tr>
+                    <td>name</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td>No space, size 1-64 char</td>
+                    <td>Account unique name, will be visible for others and can be changed later</td>
+                </tr>
+                <tr>
+                    <td>access</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>int</td>
+                    <td>0 (Private), 1(Authorized), 2(Public)</td>
+                    <td>Account access, changing this also changes files access</td>
+                </tr>
+                <tr>
+                    <td>contact_email</td>
+                    <td>Yes</td>
+                    <td>""</td>
+                    <td>String</td>
+                    <td>Size 320, has to have '.' and '@' symbols</td>
+                    <td>Public email</td>
+                </tr>
+                <tr>
+                    <td>contact_phone</td>
+                    <td>Yes</td>
+                    <td>""</td>
+                    <td>String</td>
+                    <td>Size 1-32</td>
+                    <td>Public phone</td>
+                </tr>
+                <tr>
+                    <td>description</td>
+                    <td>Yes</td>
+                    <td>""</td>
+                    <td>String</td>
+                    <td>Size 1-500</td>
+                    <td>Account description</td>
+                </tr>
+                <tr>
+                    <td>account_id</td>
+                    <td>No</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td>MODERATOR/ADMIN</td>
+                    <td>Whenever changing foreign account settings this field is mandatory. Id of the account whose settings will be changed</td>
+                </tr>
+                <tr>
+                    <td>enabled</td>
+                    <td>Yes if account_id is set</td>
+                    <td></td>
+                    <td>int</td>
+                    <td>1 (true), 0 (false)</td>
+                    <td>Is account enabled</td>
+                </tr>
+                <tr>
+                    <td>activated</td>
+                    <td>Yes if account_id is set</td>
+                    <td></td>
+                    <td>int</td>
+                    <td>1 (true), 0 (false)</td>
+                    <td>Is account activated</td>
+                </tr>
+                <tr>
+                    <td>max_space</td>
+                    <td>Yes if account_id is set</td>
+                    <td></td>
+                    <td>int</td>
+                    <td>>= 0</td>
+                    <td>Account maximum allowed space in bytes</td>
+                </tr>
+                <tr>
+                    <td>max_attics_count</td>
+                    <td>Yes if account_id is set</td>
+                    <td></td>
+                    <td>int</td>
+                    <td>> 0</td>
+                    <td>Account maximum allowed attics</td>
+                </tr>
+                <tr>
+                    <td>max_folders_count</td>
+                    <td>Yes if account_id is set</td>
+                    <td></td>
+                    <td>int</td>
+                    <td>> 0</td>
+                    <td>Account maximum allowed folders</td>
+                </tr>
+                <tr>
+                    <td>max_files_count</td>
+                    <td>Yes if account_id is set</td>
+                    <td></td>
+                    <td>int</td>
+                    <td>> 0</td>
+                    <td>Account maximum allowed files</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "session_id": "0849B81E21DB5E52DA9F4EE83053F0C98675F5B9728F698ADECF2635FFB5F307",
+  "name": "CoolGuy",
+  "access": 2,
+  "contact_email": "coolEmail@attic.com"
+  "contact_phone": "88814185"
+  "description": "Basic account"
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>-1</td>
+                    <td>E_NOT_LOGGED_IN</td>
+                    <td></td>
+                    <td>Invalid session</td>
+                </tr>
+                <tr>
+                    <td>-3</td>
+                    <td>E_UNAUTHORIZED</td>
+                    <td></td>
+                    <td>Account is not a moderator/admin</td>
+                </tr>
+                <tr>
+                    <td>-3</td>
+                    <td>E_UNAUTHORIZED</td>
+                    <td></td>
+                    <td>Foreign account has higher privileges</td>
+                </tr>
+                <tr>
+                    <td>-4</td>
+                    <td>E_DISABLED</td>
+                    <td></td>
+                    <td>Account is disabled</td>
+                </tr>
+                <tr>
+                    <td>-5</td>
+                    <td>E_NOT_ACTIVATED</td>
+                    <td></td>
+                    <td>Account is not activated</td>
+                </tr>
+                <tr>
+                    <td>-6</td>
+                    <td>E_DOESNT_EXIST</td>
+                    <td></td>
+                    <td>Foreign account doesn't exist</td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                <tr>
+                    <td>-52</td>
+                    <td>E_FIELD_INVALID</td>
+                    <td></td>
+                    <td>One of the fiels is not valid</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "code": 0,
+  "msg": "",
+  "data": {}
+}
+</pre>
+
+<div class="content-page">
+    <div class="content">
+            <h1 id="get-started">Set Privileges</h1>
+            REQUIRED PRIVILEGE - ADMIN
+            <p>
+                Set account privileges.
+            </p>
+            Request
+            <p>
+                <code class="higlighted">Only 'POST' method is accepted</code>
+            </p>
+            <br>
+            TAKES
+            <table>
+                <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Mandatory</th>
+                    <th>Default</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>session_id</td>
+                    <td>Yes</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td>ADMIN</td>
+                    <td>Session id</td>
+                </tr>
+                <tr>
+                    <td>account_id</td>
+                    <td>YES</td>
+                    <td>No Default</td>
+                    <td>string</td>
+                    <td>ADMIN</td>
+                    <td>Id of the account whose privileges will be set</td>
+                </tr>
+                <tr>
+                    <td>privileges</td>
+                    <td>Yes if session_id is set</td>
+                    <td>2</td>
+                    <td>ADMIN, int</td>
+                    <td>0 (ADMIN), 1 (MODERATOR), 2 (USER)</td>
+                    <td>Account privileges</td>
+                </tr>
+                </tbody>
+            </table>
+        EXAMPLE
+
+<pre>
+{
+  "session_id": "0849B81E21DB5E52DA9F4EE83053F0C98675F5B9728F698ADECF2635FFB5F307",
+  "account_id": 15,
+  "privileges": 1
+}
+</pre>
+
+            RESPONSE
+            <p>
+                Returns after request
+            </p>
+            <table>
+                <thead>
+                <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>Data</th>
+                    <th>Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>Success</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>-1</td>
+                    <td>E_NOT_LOGGED_IN</td>
+                    <td></td>
+                    <td>Invalid session</td>
+                </tr>
+                <tr>
+                    <td>-3</td>
+                    <td>E_UNAUTHORIZED</td>
+                    <td></td>
+                    <td>Account is not a admin</td>
+                </tr>
+                <tr>
+                    <td>-4</td>
+                    <td>E_DISABLED</td>
+                    <td></td>
+                    <td>Account is disabled</td>
+                </tr>
+                <tr>
+                    <td>-5</td>
+                    <td>E_NOT_ACTIVATED</td>
+                    <td></td>
+                    <td>Account is not activated</td>
+                </tr>
+                <tr>
+                    <td>-50</td>
+                    <td>E_ONLY_POST</td>
+                    <td></td>
+                    <td>Only POST method allowed</td>
+                </tr>
+                <tr>
+                    <td>-51</td>
+                    <td>E_FIELD_NOT_SET</td>
+                    <td></td>
+                    <td>One or more mandatory fields are not set</td>
+                </tr>
+                <tr>
+                    <td>-52</td>
+                    <td>E_FIELD_INVALID</td>
+                    <td></td>
+                    <td>One of the fiels is not valid</td>
                 </tr>
                 </tbody>
             </table>
