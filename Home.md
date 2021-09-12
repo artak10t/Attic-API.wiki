@@ -1,3 +1,4 @@
+# Attic-API
 Welcome to the Attic-API, your solution for cloud storage!
 
 ## Quick Start
@@ -5,3 +6,6 @@ Welcome to the Attic-API, your solution for cloud storage!
 2. Run attic.sql, it will generate MySQL server with tables and procedures.
 3. Setup apache server or alternatives.
 4. You are ready to use API functions!
+
+## How it works
+![Attic](https://github.com/artak10t/Attic-API/blob/main/attic.png)
